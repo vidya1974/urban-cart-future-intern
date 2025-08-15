@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+  }
+  header {
+    background: #007bff;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  .product {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .product:hover {
+    transform: scale(1.05);
+  }
+  .product img {
+    width: 100%;
+    border-radius: 10px;
+  }
+  .product h3 {
+    margin: 10px 0 5px;
+  }
+  .product p {
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  .buttons {
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.9rem;
+  }
+  .buy-btn {
+    background-color: #28a745;
+  }
+  .cart-btn {
+    background-color: #ffc107;
+    color: black;
+  }
+  .buy-btn:hover {
+    background-color: #218838;
+  }
+  .cart-btn:hover {
+    background-color: #e0a800;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Electronics</h1>
+</header>
+
+<div class="products" id="electronicsList"></div>
+
+<script>
+const electronics = [
+  { name: "iPhone 15 Pro Max", price: 1299, img: "mobile.jpg" },
+  { name: "Samsung Galaxy S24 Ultra", price: 1199, img: "phone.jpg" },
+  { name: "Sony WH-1000XM5 Headphones", price: 399, img: "headphone.jpg" },
+  { name: "Apple MacBook Air M3", price: 1499, img: "lap.jpg" }
+];
+
+function renderElectronics() {
+  const electronicsList = document.getElementById("electronicsList");
+  electronics.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "product";
+    div.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p>$${p.price}</p>
+      <div class="buttons">
+        <button class="btn buy-btn" onclick="buyNow('${p.name}')">Buy Now</button>
+        <button class="btn cart-btn" onclick="addToCart('${p.name}')">Add to Cart</button>
+      </div>
+    `;
+    electronicsList.appendChild(div);
+  });
+}
+
+function buyNow(productName) {
+  alert(`You clicked Buy Now for ${productName}`);
+}
+
+function addToCart(productName) {
+  alert(`${productName} added to cart`);
+}
+
+renderElectronics();
+</script>
+
+</body>
+</html>

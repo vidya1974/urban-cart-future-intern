@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Collection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff8e1; /* Light creamy background */
+    }
+
+    nav {
+      background: #ff9800; /* Orange */
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 18px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      text-align: center;
+      color: #e65100; /* Dark Orange */
+      margin-top: 20px;
+    }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 20px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      width: 280px;
+      height: 380px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product h4 {
+      margin: 10px 0 5px;
+      color: #388e3c; /* Green */
+      text-align: center;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2e7d32; /* Dark Green */
+      margin-bottom: 10px;
+    }
+
+    .product button {
+      background: #ff9800; /* Orange */
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px 0;
+    }
+
+    .product button:hover {
+      background: #e65100; /* Dark Orange */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Food Collection</h1>
+
+  <div class="product-list">
+    <div class="product">
+      <img src="pizza.jpg" alt="Pizza">
+      <h4>Cheesy Pizza</h4>
+      <div class="price">$12</div>
+      <button>Add to Cart</button>
+      <button>Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="chicken.jpg" alt="Burger">
+      <h4>Chicken Burger</h4>
+      <div class="price">$8</div>
+      <button>Add to Cart</button>
+      <button>Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="salad.jpg" alt="Salad">
+      <h4>Fresh Salad</h4>
+      <div class="price">$6</div>
+      <button>Add to Cart</button>
+      <button>Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="sand.jpg" alt="Sandwich">
+      <h4>Club Sandwich</h4>
+      <div class="price">$5</div>
+      <button>Add to Cart</button>
+      <button>Buy Now</button>
+    </div>
+  </div>
+
+</body>
+</html>
+a

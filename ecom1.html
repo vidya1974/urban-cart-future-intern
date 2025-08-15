@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>urban cart</title>
+  
+
+  <style>
+    :root {
+      --primary: rgb(5, 188, 106);
+      --bg-light: #f4f4f4;
+      --bg-dark: #1a1f29;
+      --text-light: white;
+      --text-dark: black;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f4f4f4, #e2e2e2);
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #02179e, #0ba47e);
+      color: var(--text-light);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    header input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+    header button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, background 0.3s;
+    }
+    header button:hover {
+      background: #e68900;
+      transform: scale(1.05);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: red;
+      color: white;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 50%;
+    }
+
+    /* Navigation */
+    nav {
+      background: #263043;
+      color: white;
+      display: flex;
+      padding: 8px 20px;
+      gap: 15px;
+      font-size: 14px;
+      overflow-x: auto;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      height: 2px;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+    aside {
+      width: 220px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    /* Products */
+    main {
+      flex: 1;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    select {
+      padding: 5px;
+      border-radius: 5px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .product:hover img {
+      transform: scale(1.05);
+    }
+    .info {
+      padding: 10px;
+      flex: 1;
+    }
+    .price {
+      font-weight: bold;
+      margin-top: 5px;
+      color: red;
+    }
+    .product button {
+      background: var(--primary);
+      border: none;
+      padding: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .product button:hover {
+      background: #08bc56;
+    }
+    .wishlist-btn {
+      background: none;
+      color: red;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: linear-gradient(135deg, #121212, #1e1e1e);
+      color: var(--text-light);
+    }
+    body.dark aside,
+    body.dark .product,
+    body.dark .modal-content {
+      background: #03a80e;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Urban Cart</h1>
+    <input type="text" placeholder="Search products..." />
+    <button>🔍</button>
+    <button id="cartBtn">🛒 Cart <span class="cart-badge" id="cartCount">0</span></button>
+    <button onclick="toggleDarkMode()">🌙</button>
+  </header>
+
+  <nav>
+    <a>All Products</a>
+    <a>Electronics</a>
+    <a>Beauty</a>
+    <a>dress</a>
+    <a>Food</a>
+  </nav>
+
+
+  <div class="container">
+    <aside>
+      <h3>Price Range</h3>
+      <input type="number" placeholder="Min" /> -
+      <input type="number" placeholder="Max" />
+      <h3>Brand</h3>
+      <label><input type="checkbox" /> Apple</label><br />
+      <label><input type="checkbox" /> Samsung</label><br />
+      <label><input type="checkbox" /> Nike</label><br />
+      <label><input type="checkbox" /> Sony</label><br />
+      <label><input type="checkbox" /> KitchenAid</label>
+    </aside>
+
+    <main>
+      <div class="top-bar">
+        <select>
+          <option>Sort by: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+      <div class="products" id="productList"></div>
+    </main>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <img id="modalImg" alt="" style="width:100%; max-height:200px; object-fit:cover;" />
+      <p id="modalPrice" style="color:rgb(64, 9, 182); font-weight:bold;"></p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+const products = [
+  { name: "vivo y22s", price: 1299, img: "phone.jpg" },
+  { name: "HP Pavilion", price: 1199, img: "hp.jpg" },
+  { name: "VS Nailpolish", price: 399, img: "nail.jpg" }
+];
+
+let cartCount = 0;
+
+function renderProducts() {
+  const list = document.getElementById('productList');
+  list.innerHTML = products.map((p) => `
+    <div class="product">
+      <img src="${p.img}" alt="${p.name}" onclick="openModal('${p.name}','${p.img}',${p.price})" />
+      <div class="info">
+        <h4>${p.name}</h4>
+        <div class="price">$${p.price}</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button onclick="addToCart()">Add to Cart</button>
+        <button class="wishlist-btn" onclick="alert('Added to Wishlist')">❤️</button>
+      </div>
+      <button style="margin:10px; background:#ff6600; padding:8px; border:none; color:white; border-radius:5px; cursor:pointer;" onclick="buyNow('${p.name}', ${p.price})">
+        Buy Now
+      </button>
+    </div>
+  `).join('');
+}
+
+function addToCart() {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+}
+
+function buyNow(name, price) {
+  alert(`You are buying ${name} for $${price}. Redirecting to checkout...`);
+  window.location.href = 'checkout.html'; // Change to your checkout page link
+}
+
+function openModal(name, img, price) {
+  document.getElementById('modalTitle').textContent = name;
+  document.getElementById('modalImg').src = img;
+  document.getElementById('modalImg').alt = name;
+  document.getElementById('modalPrice').textContent = '$' + price;
+  document.getElementById('quickViewModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('quickViewModal').style.display = 'none';
+}
+
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+}
+
+renderProducts();
+</script>
+
+  
+
+</body>
+
+<nav>
+  <a href="e com.html"></a>
+  <a href="electr.html"></a>
+  <a href="beauty.html"></a>
+  <a href="dress.html"></a>
+  <a href="food.html"></a>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+
+  nav.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+
+    const label = (a.textContent || '').trim().toLowerCase();
+
+    if (label === 'all products') {
+      e.preventDefault();
+      window.location.href = 'e com.html';
+    } 
+    else if (label === 'electronics') {
+      e.preventDefault();
+      window.location.href = 'electr.html';
+    }
+    else if (label === 'beauty') {
+      e.preventDefault();
+      window.location.href = 'beauty.html';
+    }
+    else if (label === 'dress') {
+      e.preventDefault();
+      window.location.href = 'dress.html';
+    }
+    else if (label === 'food') {
+      e.preventDefault();
+      window.location.href = 'food.html';
+    }
+  });
+});
+</script>
+
+
+</html>
